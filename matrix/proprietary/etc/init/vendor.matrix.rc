@@ -1,0 +1,6 @@
+on boot
+    # Matrix vendor init
+    setprop ro.vendor.matrix.version "1.0"
+
+on property:ro.vendor.matrix.version=*
+    log Matrix vendor initialized: version=${ro.vendor.matrix.version}

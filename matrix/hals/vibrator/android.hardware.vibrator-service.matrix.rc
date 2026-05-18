@@ -1,0 +1,5 @@
+service vendor.vibrator-hal /vendor/bin/hw/android.hardware.vibrator-service.matrix
+    class hal
+    user system
+    group system
+    shutdown critical

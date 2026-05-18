@@ -1,0 +1,10 @@
+# Custom Binder service type for java.demo.service
+type binderdemo_service, service_manager_type;
+
+# BinderServerApp (system UID, platform cert → runs in system_app domain)
+allow system_app binderdemo_service:service_manager add;
+
+# BinderClientApp (普通 app → runs in untrusted_app domain)
+allow untrusted_app binderdemo_service:service_manager find;
+allow platform_app binderdemo_service:service_manager find;
+allow priv_app binderdemo_service:service_manager find;

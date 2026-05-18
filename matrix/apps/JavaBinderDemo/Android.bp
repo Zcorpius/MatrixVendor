@@ -1,0 +1,33 @@
+// Server APK: privileged system_ext app with platform cert, persistent
+android_app {
+    name: "BinderServerApp",
+    srcs: [
+        "BinderServerApp/src/java/**/*.java",
+        "BinderServerApp/src/aidl/**/*.aidl",
+    ],
+    resource_dirs: [],
+    manifest: "BinderServerApp/AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}
+
+// Client APK: system_ext app with boot completed receiver
+android_app {
+    name: "BinderClientApp",
+    srcs: [
+        "BinderClientApp/src/java/**/*.java",
+        "BinderClientApp/src/aidl/**/*.aidl",
+    ],
+    resource_dirs: [],
+    manifest: "BinderClientApp/AndroidManifest.xml",
+    platform_apis: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}
